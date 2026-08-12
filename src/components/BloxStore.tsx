@@ -694,6 +694,19 @@ export default function BloxStore() {
                 <h2 className="text-3xl font-extrabold text-white">Pedidos & Carrinho</h2>
               </div>
 
+              {!user && (
+                <div className="max-w-2xl mx-auto bg-[#14121c] border border-purple-900/50 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <p className="text-xs text-gray-300 text-center sm:text-left">
+                    <strong className="text-white">Crie sua conta</strong> para salvar suas compras e acessar o histórico de qualquer dispositivo.
+                  </p>
+                  <button onClick={() => navigate({ to: '/auth' })} className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap">
+                    Entrar / Cadastrar
+                  </button>
+                </div>
+              )}
+
+
+
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* Carrinho Esquerda */}
                 <div className="lg:col-span-2 bg-[#14121c] border border-purple-950 rounded-3xl p-6 space-y-6 shadow-xl flex flex-col h-full">
