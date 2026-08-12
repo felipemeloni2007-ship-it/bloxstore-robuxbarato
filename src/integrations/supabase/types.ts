@@ -14,7 +14,81 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      orders: {
+        Row: {
+          contact_email: string | null
+          created_at: string
+          game_username: string | null
+          gamepass_link: string | null
+          id: string
+          items: Json
+          order_code: string
+          player_id: string | null
+          price: number
+          riot_id: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          contact_email?: string | null
+          created_at?: string
+          game_username?: string | null
+          gamepass_link?: string | null
+          id?: string
+          items?: Json
+          order_code: string
+          player_id?: string | null
+          price?: number
+          riot_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          contact_email?: string | null
+          created_at?: string
+          game_username?: string | null
+          gamepass_link?: string | null
+          id?: string
+          items?: Json
+          order_code?: string
+          player_id?: string | null
+          price?: number
+          riot_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          phone: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
