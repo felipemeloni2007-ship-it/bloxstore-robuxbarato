@@ -1,24 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import BloxStore from "@/components/BloxStore";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "BloxStore — Robux, VP, Diamantes e Gemas com 40% OFF" },
+      {
+        name: "description",
+        content:
+          "Compre Robux, Valorant VP, Diamantes de Free Fire, RP e Gemas com até 40% de desconto e entrega rápida via Pix.",
+      },
+      { property: "og:title", content: "BloxStore — Recargas gamer com 40% OFF" },
+      {
+        property: "og:description",
+        content:
+          "Recargas de Roblox, Valorant, Free Fire, LoL, Wild Rift, Stumble Guys e Brawl Stars com pagamento via Pix.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return <div className="min-h-screen bg-background" />;
+  return <BloxStore />;
 }
