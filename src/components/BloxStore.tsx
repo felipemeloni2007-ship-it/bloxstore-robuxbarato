@@ -521,6 +521,12 @@ export default function BloxStore() {
               <button onClick={() => navigateToPage('about')} className="text-left text-sm py-2 px-3 text-gray-300">Quem Somos</button>
               <a href="https://discord.com/invite/gamexbrasil" target="_blank" rel="noopener noreferrer" className="text-left text-sm py-2 px-3 text-purple-400 flex justify-between">Sobre Nós (Discord) <ExternalLink className="w-3.5 h-3.5" /></a>
               <button onClick={() => navigateToPage('orders')} className="text-left text-sm py-2 px-3 text-gray-300 flex justify-between">Meus Pedidos {cart.length > 0 && <span className="bg-red-500 px-2 rounded-full">{cart.length}</span>}</button>
+              {user ? (
+                <button onClick={handleSignOut} className="text-left text-sm py-2 px-3 text-purple-300 flex items-center gap-2"><LogOut className="w-3.5 h-3.5" /> Sair da conta</button>
+              ) : (
+                <button onClick={() => navigate({ to: '/auth' })} className="text-left text-sm py-2 px-3 text-purple-300 flex items-center gap-2"><LogIn className="w-3.5 h-3.5" /> Entrar / Cadastrar</button>
+              )}
+
             </div>
           )}
         </div>
