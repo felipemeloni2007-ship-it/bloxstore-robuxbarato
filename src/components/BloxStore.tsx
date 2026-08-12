@@ -494,7 +494,17 @@ export default function BloxStore() {
                 Meus Pedidos
                 {cart.length > 0 && <span className="absolute -top-2 -right-3.5 bg-red-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">{cart.length}</span>}
               </button>
+              {user ? (
+                <button onClick={handleSignOut} className="flex items-center gap-1.5 bg-purple-950/60 border border-purple-800/40 text-purple-300 hover:text-white px-4 py-2 rounded-full text-xs font-bold">
+                  <LogOut className="w-3.5 h-3.5" /> Sair
+                </button>
+              ) : (
+                <button onClick={() => navigate({ to: '/auth' })} className="flex items-center gap-1.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-4 py-2 rounded-full text-xs font-bold">
+                  <LogIn className="w-3.5 h-3.5" /> Entrar
+                </button>
+              )}
             </nav>
+
 
             <button type="button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden p-2 text-gray-400 focus:outline-none">
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
