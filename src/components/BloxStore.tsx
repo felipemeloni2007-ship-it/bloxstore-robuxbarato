@@ -35,8 +35,14 @@ import {
   Award,
   MessageSquare,
   Send,
-  ArrowLeft
+  ArrowLeft,
+
+  LogIn,
+  LogOut
 } from 'lucide-react';
+import { useNavigate } from '@tanstack/react-router';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/hooks/useAuth';
 
 // Função auxiliar para calcular o CRC16 CCITT padrão do Pix
 function calculateCRC16(str) {
@@ -126,6 +132,8 @@ const gamePackages = {
 };
 
 export default function BloxStore() {
+  const navigate = useNavigate();
+  const { user } = useAuth();
   const [activePage, setActivePage] = useState('home');
   const [selectedGame, setSelectedGame] = useState('roblox'); 
   
@@ -210,6 +218,41 @@ export default function BloxStore() {
   useEffect(() => {
     if (chatEndRef.current) chatEndRef.current.scrollIntoView({ behavior: 'smooth' });
   }, [chatMessages, isChatOpen]);
+
+  // Carrega os pedidos salvos na conta do cliente
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    (async () => {
+      const { data, error } = await supabase
+        .from('orders')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (error || !active || !data) return;
+      const mapped = data.map(row => ({
+        orderId: row.order_code,
+        date: new Date(row.created_at).toLocaleDateString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+        items: row.items || [],
+        price: Number(row.price).toFixed(2),
+        status: row.status,
+        username: row.game_username || '',
+        gamepassLink: row.gamepass_link || '',
+        riotId: row.riot_id || '',
+        email: row.contact_email || '',
+        playerId: row.player_id || ''
+      }));
+      setOrdersHistory(mapped);
+      localStorage.setItem('blox_orders_history', JSON.stringify(mapped));
+    })();
+    return () => { active = false; };
+  }, [user]);
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    setOrdersHistory([]);
+    localStorage.removeItem('blox_orders_history');
+    showToast('Você saiu da sua conta.', 'info');
+  };
 
   const showToast = (message, type = 'success') => {
     setToast({ show: true, message, type });
@@ -344,6 +387,24 @@ export default function BloxStore() {
     const updatedHistory = [pendingOrder, ...ordersHistory];
     setOrdersHistory(updatedHistory);
     localStorage.setItem('blox_orders_history', JSON.stringify(updatedHistory));
+
+    if (user) {
+      supabase.from('orders').insert({
+        user_id: user.id,
+        order_code: newOrderId,
+        items: pendingOrder.items,
+        price: Number(checkoutTotalValue),
+        status: 'Aguardando Pagamento',
+        game_username: username || null,
+        gamepass_link: gamepassLink || null,
+        riot_id: riotId || null,
+        contact_email: email || null,
+        player_id: playerId || null
+      }).then(({ error }) => {
+        if (error) showToast('Não foi possível salvar o pedido na sua conta.', 'error');
+      });
+    }
+
     setCheckoutStep(2); 
   };
 
@@ -351,6 +412,10 @@ export default function BloxStore() {
     const updatedHistory = ordersHistory.map(order => order.orderId === currentOrderId ? { ...order, status: 'Em Processamento' } : order);
     setOrdersHistory(updatedHistory);
     localStorage.setItem('blox_orders_history', JSON.stringify(updatedHistory));
+
+    if (user) {
+      supabase.from('orders').update({ status: 'Em Processamento' }).eq('order_code', currentOrderId).then(() => {});
+    }
 
     if (checkoutMode === 'cart') {
       setCart([]);
@@ -430,7 +495,17 @@ export default function BloxStore() {
                 Meus Pedidos
                 {cart.length > 0 && <span className="absolute -top-2 -right-3.5 bg-red-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">{cart.length}</span>}
               </button>
+              {user ? (
+                <button onClick={handleSignOut} className="flex items-center gap-1.5 bg-purple-950/60 border border-purple-800/40 text-purple-300 hover:text-white px-4 py-2 rounded-full text-xs font-bold">
+                  <LogOut className="w-3.5 h-3.5" /> Sair
+                </button>
+              ) : (
+                <button onClick={() => navigate({ to: '/auth' })} className="flex items-center gap-1.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-4 py-2 rounded-full text-xs font-bold">
+                  <LogIn className="w-3.5 h-3.5" /> Entrar
+                </button>
+              )}
             </nav>
+
 
             <button type="button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden p-2 text-gray-400 focus:outline-none">
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -446,6 +521,12 @@ export default function BloxStore() {
               <button onClick={() => navigateToPage('about')} className="text-left text-sm py-2 px-3 text-gray-300">Quem Somos</button>
               <a href="https://discord.com/invite/gamexbrasil" target="_blank" rel="noopener noreferrer" className="text-left text-sm py-2 px-3 text-purple-400 flex justify-between">Sobre Nós (Discord) <ExternalLink className="w-3.5 h-3.5" /></a>
               <button onClick={() => navigateToPage('orders')} className="text-left text-sm py-2 px-3 text-gray-300 flex justify-between">Meus Pedidos {cart.length > 0 && <span className="bg-red-500 px-2 rounded-full">{cart.length}</span>}</button>
+              {user ? (
+                <button onClick={handleSignOut} className="text-left text-sm py-2 px-3 text-purple-300 flex items-center gap-2"><LogOut className="w-3.5 h-3.5" /> Sair da conta</button>
+              ) : (
+                <button onClick={() => navigate({ to: '/auth' })} className="text-left text-sm py-2 px-3 text-purple-300 flex items-center gap-2"><LogIn className="w-3.5 h-3.5" /> Entrar / Cadastrar</button>
+              )}
+
             </div>
           )}
         </div>
@@ -612,6 +693,19 @@ export default function BloxStore() {
                 <span className="text-xs text-purple-400 font-bold uppercase bg-purple-950/40 border border-purple-900/55 px-3 py-1.5 rounded-full">Sua Carteira Local</span>
                 <h2 className="text-3xl font-extrabold text-white">Pedidos & Carrinho</h2>
               </div>
+
+              {!user && (
+                <div className="max-w-2xl mx-auto bg-[#14121c] border border-purple-900/50 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <p className="text-xs text-gray-300 text-center sm:text-left">
+                    <strong className="text-white">Crie sua conta</strong> para salvar suas compras e acessar o histórico de qualquer dispositivo.
+                  </p>
+                  <button onClick={() => navigate({ to: '/auth' })} className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap">
+                    Entrar / Cadastrar
+                  </button>
+                </div>
+              )}
+
+
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* Carrinho Esquerda */}
