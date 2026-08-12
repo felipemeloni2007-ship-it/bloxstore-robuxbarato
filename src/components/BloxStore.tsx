@@ -36,7 +36,12 @@ import {
   MessageSquare,
   Send,
   ArrowLeft
+  LogIn,
+  LogOut
 } from 'lucide-react';
+import { useNavigate } from '@tanstack/react-router';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/hooks/useAuth';
 
 // Função auxiliar para calcular o CRC16 CCITT padrão do Pix
 function calculateCRC16(str) {
@@ -126,6 +131,8 @@ const gamePackages = {
 };
 
 export default function BloxStore() {
+  const navigate = useNavigate();
+  const { user } = useAuth();
   const [activePage, setActivePage] = useState('home');
   const [selectedGame, setSelectedGame] = useState('roblox'); 
   
@@ -210,6 +217,41 @@ export default function BloxStore() {
   useEffect(() => {
     if (chatEndRef.current) chatEndRef.current.scrollIntoView({ behavior: 'smooth' });
   }, [chatMessages, isChatOpen]);
+
+  // Carrega os pedidos salvos na conta do cliente
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    (async () => {
+      const { data, error } = await supabase
+        .from('orders')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (error || !active || !data) return;
+      const mapped = data.map(row => ({
+        orderId: row.order_code,
+        date: new Date(row.created_at).toLocaleDateString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+        items: row.items || [],
+        price: Number(row.price).toFixed(2),
+        status: row.status,
+        username: row.game_username || '',
+        gamepassLink: row.gamepass_link || '',
+        riotId: row.riot_id || '',
+        email: row.contact_email || '',
+        playerId: row.player_id || ''
+      }));
+      setOrdersHistory(mapped);
+      localStorage.setItem('blox_orders_history', JSON.stringify(mapped));
+    })();
+    return () => { active = false; };
+  }, [user]);
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    setOrdersHistory([]);
+    localStorage.removeItem('blox_orders_history');
+    showToast('Você saiu da sua conta.', 'info');
+  };
 
   const showToast = (message, type = 'success') => {
     setToast({ show: true, message, type });
@@ -344,6 +386,24 @@ export default function BloxStore() {
     const updatedHistory = [pendingOrder, ...ordersHistory];
     setOrdersHistory(updatedHistory);
     localStorage.setItem('blox_orders_history', JSON.stringify(updatedHistory));
+
+    if (user) {
+      supabase.from('orders').insert({
+        user_id: user.id,
+        order_code: newOrderId,
+        items: pendingOrder.items,
+        price: Number(checkoutTotalValue),
+        status: 'Aguardando Pagamento',
+        game_username: username || null,
+        gamepass_link: gamepassLink || null,
+        riot_id: riotId || null,
+        contact_email: email || null,
+        player_id: playerId || null
+      }).then(({ error }) => {
+        if (error) showToast('Não foi possível salvar o pedido na sua conta.', 'error');
+      });
+    }
+
     setCheckoutStep(2); 
   };
 
@@ -351,6 +411,10 @@ export default function BloxStore() {
     const updatedHistory = ordersHistory.map(order => order.orderId === currentOrderId ? { ...order, status: 'Em Processamento' } : order);
     setOrdersHistory(updatedHistory);
     localStorage.setItem('blox_orders_history', JSON.stringify(updatedHistory));
+
+    if (user) {
+      supabase.from('orders').update({ status: 'Em Processamento' }).eq('order_code', currentOrderId).then(() => {});
+    }
 
     if (checkoutMode === 'cart') {
       setCart([]);
