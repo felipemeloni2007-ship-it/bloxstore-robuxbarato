@@ -1,5 +1,8 @@
 // @ts-nocheck
 import React, { useState, useEffect, useRef } from 'react';
+import robuxAsset from '@/assets/robux.png.asset.json';
+import robloxLogoAsset from '@/assets/roblox-logo.jpg.asset.json';
+import nightsAsset from '@/assets/roblox-99nights.png.asset.json';
 import { 
   Coins, 
   TrendingDown, 
