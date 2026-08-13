@@ -663,6 +663,12 @@ export default function BloxStore() {
           {activePage === 'packages' && (
             <div className="max-w-6xl mx-auto py-8 md:py-16 space-y-12 animate-fadeIn">
               <div className="text-center space-y-3">
+                {GAME_IMAGES[selectedGame]?.cover && (
+                  <div className="relative h-40 md:h-56 max-w-4xl mx-auto rounded-3xl overflow-hidden border border-purple-950 mb-6">
+                    <img src={GAME_IMAGES[selectedGame].cover} alt={`Arte de ${GAMES_CATALOG[selectedGame]?.name}`} className="w-full h-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0910] via-[#0a0910]/30 to-transparent" />
+                  </div>
+                )}
                 <span className="text-xs text-purple-400 font-bold uppercase bg-purple-950/40 border border-purple-900/55 px-3 py-1.5 rounded-full">Loja Oficial</span>
                 <h2 className="text-3xl font-extrabold text-white">Pacotes {GAMES_CATALOG[selectedGame]?.name}</h2>
                 <div className="flex flex-wrap justify-center gap-2 mt-6 max-w-4xl mx-auto">
