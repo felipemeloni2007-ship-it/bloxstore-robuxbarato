@@ -1,8 +1,9 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Gamepad2, Loader2, Mail, Lock, User as UserIcon, Phone, ArrowLeft } from "lucide-react";
+import { Loader2, Mail, Lock, User as UserIcon, Phone, ArrowLeft } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import robuxAsset from "@/assets/robux.png.asset.json";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -45,7 +46,8 @@ function AuthPage() {
     setError("");
 
     if (!email.includes("@")) return setError("Informe um e-mail válido.");
-    if (password.length < 6) return setError("A senha precisa ter ao menos 6 caracteres.");
+    if (password.length < 8)
+      return setError("A senha precisa ter ao menos 8 caracteres (use letras e números).");
     if (mode === "signup" && fullName.trim().length < 3) return setError("Informe seu nome completo.");
     if (mode === "signup" && phone.replace(/\D/g, "").length < 10)
       return setError("Informe um telefone/WhatsApp válido com DDD.");
@@ -72,12 +74,21 @@ function AuthPage() {
       navigate({ to: "/", replace: true });
     } catch (err) {
       const message = err instanceof Error ? err.message : "Não foi possível continuar.";
+      const lower = message.toLowerCase();
       setError(
-        message.includes("Invalid login credentials")
+        lower.includes("invalid login credentials")
           ? "E-mail ou senha incorretos."
-          : message.includes("already registered")
+          : lower.includes("already registered") || lower.includes("already been registered")
             ? "Este e-mail já possui conta. Faça login."
-            : message,
+            : lower.includes("weak") || lower.includes("password")
+              ? "Senha muito fraca. Use ao menos 8 caracteres com letras e números."
+              : lower.includes("email address") && lower.includes("invalid")
+                ? "E-mail inválido. Confira e tente novamente."
+                : lower.includes("rate limit") || lower.includes("too many")
+                  ? "Muitas tentativas. Aguarde alguns minutos e tente de novo."
+                  : lower.includes("fetch") || lower.includes("network")
+                    ? "Falha de conexão. Verifique sua internet e tente novamente."
+                    : message,
       );
     } finally {
       setBusy(false);
@@ -96,7 +107,7 @@ function AuthPage() {
       <div className="w-full max-w-md bg-[#14121c] border border-purple-900/40 rounded-3xl p-7 shadow-[0_8px_40px_rgba(124,58,237,0.18)]">
         <div className="flex items-center gap-2 mb-6">
           <div className="bg-gradient-to-tr from-purple-600 to-indigo-500 p-2.5 rounded-2xl">
-            <Gamepad2 className="w-5 h-5 text-yellow-300" />
+            <img src={robuxAsset.url} alt="Robux" className="w-5 h-5 object-contain" />
           </div>
           <div>
             <span className="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-purple-300 to-indigo-400 bg-clip-text text-transparent">
@@ -156,7 +167,7 @@ function AuthPage() {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Senha (mín. 6 caracteres)"
+              placeholder="Senha (mín. 8 caracteres)"
               maxLength={72}
               autoComplete={mode === "login" ? "current-password" : "new-password"}
               className="w-full bg-transparent text-sm outline-none placeholder:text-gray-600"
