@@ -3,6 +3,13 @@ import React, { useState, useEffect, useRef } from 'react';
 import robuxAsset from '@/assets/robux.png.asset.json';
 import robloxLogoAsset from '@/assets/roblox-logo.jpg.asset.json';
 import nightsAsset from '@/assets/roblox-99nights.png.asset.json';
+import valorantAsset from '@/assets/valorant.png.asset.json';
+import vpAsset from '@/assets/vp.webp.asset.json';
+import freefireAsset from '@/assets/freefire.png.asset.json';
+import lolAsset from '@/assets/lol.jpg.asset.json';
+import brawlAsset from '@/assets/brawlstars.jpg.asset.json';
+import gemaAsset from '@/assets/gema.png.asset.json';
+import vbucksAsset from '@/assets/vbucks.png.asset.json';
 import { 
   Coins, 
   TrendingDown, 
