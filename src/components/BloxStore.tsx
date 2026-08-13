@@ -89,6 +89,16 @@ const GAMES_CATALOG = {
   brawlstars: { name: 'Brawl Stars', currency: 'Gemas', type: 'id-player', icon: Gamepad2 }
 };
 
+const GAME_IMAGES = {
+  roblox: { cover: robloxLogoAsset.url, coin: robuxAsset.url },
+  valorant: { cover: valorantAsset.url, coin: vpAsset.url },
+  freefire: { cover: freefireAsset.url, coin: gemaAsset.url },
+  lol: { cover: lolAsset.url, coin: vbucksAsset.url },
+  wildrift: { cover: lolAsset.url, coin: vbucksAsset.url },
+  stumbleguys: { cover: gemaAsset.url, coin: gemaAsset.url },
+  brawlstars: { cover: brawlAsset.url, coin: gemaAsset.url }
+};
+
 const gamePackages = {
   roblox: [
     { amount: 80, label: 'Bolso Cheio', badge: 'Econômico' },
