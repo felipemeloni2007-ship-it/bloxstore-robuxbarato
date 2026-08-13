@@ -3,6 +3,13 @@ import React, { useState, useEffect, useRef } from 'react';
 import robuxAsset from '@/assets/robux.png.asset.json';
 import robloxLogoAsset from '@/assets/roblox-logo.jpg.asset.json';
 import nightsAsset from '@/assets/roblox-99nights.png.asset.json';
+import valorantAsset from '@/assets/valorant.png.asset.json';
+import vpAsset from '@/assets/vp.webp.asset.json';
+import freefireAsset from '@/assets/freefire.png.asset.json';
+import lolAsset from '@/assets/lol.jpg.asset.json';
+import brawlAsset from '@/assets/brawlstars.jpg.asset.json';
+import gemaAsset from '@/assets/gema.png.asset.json';
+import vbucksAsset from '@/assets/vbucks.png.asset.json';
 import { 
   Coins, 
   TrendingDown, 
@@ -80,6 +87,16 @@ const GAMES_CATALOG = {
   wildrift: { name: 'Wild Rift', currency: 'Wild Cores', type: 'riot-pin', icon: Gamepad2 },
   stumbleguys: { name: 'Stumble Guys', currency: 'Gemas', type: 'id-player', icon: Gamepad2 },
   brawlstars: { name: 'Brawl Stars', currency: 'Gemas', type: 'id-player', icon: Gamepad2 }
+};
+
+const GAME_IMAGES = {
+  roblox: { cover: robloxLogoAsset.url, coin: robuxAsset.url },
+  valorant: { cover: valorantAsset.url, coin: vpAsset.url },
+  freefire: { cover: freefireAsset.url, coin: gemaAsset.url },
+  lol: { cover: lolAsset.url, coin: vbucksAsset.url },
+  wildrift: { cover: lolAsset.url, coin: vbucksAsset.url },
+  stumbleguys: { cover: gemaAsset.url, coin: gemaAsset.url },
+  brawlstars: { cover: brawlAsset.url, coin: gemaAsset.url }
 };
 
 const gamePackages = {
@@ -618,10 +635,20 @@ export default function BloxStore() {
                 {Object.entries(GAMES_CATALOG).map(([key, info]) => {
                   const Icon = info.icon;
                   return (
-                    <div key={key} onClick={() => { setSelectedGame(key); navigateToPage('packages'); }} className="bg-[#14121c] border border-purple-950 hover:border-purple-600 rounded-3xl p-6 cursor-pointer transition-all hover:-translate-y-1 shadow-xl relative group">
-                      <div className="absolute top-4 right-4 bg-purple-600 text-white font-extrabold text-[9px] uppercase px-2.5 py-1 rounded-full">40% OFF</div>
-                      <div className="space-y-4">
-                        <div className="bg-purple-900/20 p-3.5 rounded-2xl text-purple-400 w-max group-hover:scale-110 transition-transform">{key === 'roblox' ? <img src={robuxAsset.url} alt="Robux" className="w-7 h-7 object-contain" /> : <Icon className="w-7 h-7 text-yellow-400" />}</div>
+                    <div key={key} onClick={() => { setSelectedGame(key); navigateToPage('packages'); }} className="bg-[#14121c] border border-purple-950 hover:border-purple-600 rounded-3xl overflow-hidden cursor-pointer transition-all hover:-translate-y-1 shadow-xl relative group">
+                      <div className="absolute top-4 right-4 z-10 bg-purple-600 text-white font-extrabold text-[9px] uppercase px-2.5 py-1 rounded-full">40% OFF</div>
+                      <div className="relative h-36 bg-[#0d0b14] overflow-hidden">
+                        {GAME_IMAGES[key]?.cover
+                          ? <img src={GAME_IMAGES[key].cover} alt={`Capa do jogo ${info.name}`} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                          : <div className="w-full h-full flex items-center justify-center"><Icon className="w-10 h-10 text-purple-500" /></div>}
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#14121c] via-transparent to-transparent" />
+                      </div>
+                      <div className="p-6 space-y-4">
+                        <div className="bg-purple-900/20 p-3 rounded-2xl w-max -mt-12 relative border border-purple-900/50 backdrop-blur group-hover:scale-110 transition-transform">
+                          {GAME_IMAGES[key]?.coin
+                            ? <img src={GAME_IMAGES[key].coin} alt={`Moeda ${info.currency}`} className="w-7 h-7 object-contain" />
+                            : <Icon className="w-7 h-7 text-yellow-400" />}
+                        </div>
                         <div><h3 className="text-xl font-extrabold text-white">{info.name}</h3><p className="text-xs text-gray-400 mt-1">Moeda: {info.currency}</p></div>
                         <div className="pt-2 flex items-center justify-between text-xs font-bold text-purple-400"><span>Ver pacotes</span><ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></div>
                       </div>
@@ -636,6 +663,12 @@ export default function BloxStore() {
           {activePage === 'packages' && (
             <div className="max-w-6xl mx-auto py-8 md:py-16 space-y-12 animate-fadeIn">
               <div className="text-center space-y-3">
+                {GAME_IMAGES[selectedGame]?.cover && (
+                  <div className="relative h-40 md:h-56 max-w-4xl mx-auto rounded-3xl overflow-hidden border border-purple-950 mb-6">
+                    <img src={GAME_IMAGES[selectedGame].cover} alt={`Arte de ${GAMES_CATALOG[selectedGame]?.name}`} className="w-full h-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0910] via-[#0a0910]/30 to-transparent" />
+                  </div>
+                )}
                 <span className="text-xs text-purple-400 font-bold uppercase bg-purple-950/40 border border-purple-900/55 px-3 py-1.5 rounded-full">Loja Oficial</span>
                 <h2 className="text-3xl font-extrabold text-white">Pacotes {GAMES_CATALOG[selectedGame]?.name}</h2>
                 <div className="flex flex-wrap justify-center gap-2 mt-6 max-w-4xl mx-auto">
