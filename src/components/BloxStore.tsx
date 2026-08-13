@@ -1,5 +1,8 @@
 // @ts-nocheck
 import React, { useState, useEffect, useRef } from 'react';
+import robuxAsset from '@/assets/robux.png.asset.json';
+import robloxLogoAsset from '@/assets/roblox-logo.jpg.asset.json';
+import nightsAsset from '@/assets/roblox-99nights.png.asset.json';
 import { 
   Coins, 
   TrendingDown, 
@@ -538,16 +541,17 @@ export default function BloxStore() {
             <div className="max-w-5xl mx-auto py-8 md:py-16 space-y-16 animate-fadeIn">
               
               {/* HERO SLIDER DINÂMICO */}
-              <div className="text-center space-y-6 relative min-h-[360px] flex flex-col justify-center items-center">
+              <div className="text-center space-y-6 relative min-h-[430px] flex flex-col justify-center items-center">
                 <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full blur-[100px] pointer-events-none transition-colors duration-1000 ${heroSlide === 0 ? 'bg-purple-600/10' : heroSlide === 1 ? 'bg-yellow-600/10' : 'bg-emerald-600/10'}`}></div>
                 
-                <div className="relative w-full h-[250px] flex items-center justify-center overflow-hidden">
+                <div className="relative w-full h-[340px] flex items-center justify-center overflow-hidden">
                   
                   {/* SLIDE 1 */}
                   <div className={`absolute transition-all duration-700 w-full flex flex-col items-center space-y-5 ${heroSlide === 0 ? 'opacity-100 translate-x-0 z-10' : 'opacity-0 -translate-x-10 pointer-events-none'}`}>
                     <div className="inline-flex items-center gap-2 bg-purple-950/40 border border-purple-500/30 px-4 py-1.5 rounded-full text-xs text-purple-200 font-bold backdrop-blur-md">
                       <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span> Pix Automático
                     </div>
+                    <img src={robloxLogoAsset.url} alt="Jogos do Roblox" loading="lazy" className="w-28 h-28 md:w-32 md:h-32 object-cover rounded-2xl border border-purple-900/50 shadow-[0_8px_30px_rgba(124,58,237,0.25)]" />
                     <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
                       Moedas com <span className="bg-gradient-to-r from-purple-400 to-indigo-300 bg-clip-text text-transparent">40% de Desconto</span>
                     </h1>
@@ -559,6 +563,7 @@ export default function BloxStore() {
                     <div className="inline-flex items-center gap-2 bg-yellow-950/40 border border-yellow-500/30 px-4 py-1.5 rounded-full text-xs text-yellow-200 font-bold backdrop-blur-md">
                       <Sparkles className="w-3 h-3 text-yellow-400 animate-pulse" /> OFERTA ROBLOX
                     </div>
+                    <img src={robuxAsset.url} alt="Ícone de Robux dourado" loading="lazy" className="w-24 h-24 md:w-28 md:h-28 object-contain drop-shadow-[0_6px_24px_rgba(234,179,8,0.35)]" />
                     <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
                       Magnata do Blox: <span className="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">12.000 Robux</span>
                     </h1>
@@ -570,6 +575,7 @@ export default function BloxStore() {
                     <div className="inline-flex items-center gap-2 bg-emerald-950/40 border border-emerald-500/30 px-4 py-1.5 rounded-full text-xs text-emerald-200 font-bold backdrop-blur-md">
                       <Coins className="w-3 h-3 text-emerald-400 animate-pulse" /> ESTOQUE RENOVADO
                     </div>
+                    <img src={nightsAsset.url} alt="Jogo 99 Nights in the Forest do Roblox" loading="lazy" className="w-40 md:w-52 object-cover rounded-2xl border border-emerald-900/40" />
                     <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
                       Pacotes de <span className="bg-gradient-to-r from-green-400 to-emerald-300 bg-clip-text text-transparent">1k a 5k RBX</span>
                     </h1>
@@ -615,7 +621,7 @@ export default function BloxStore() {
                     <div key={key} onClick={() => { setSelectedGame(key); navigateToPage('packages'); }} className="bg-[#14121c] border border-purple-950 hover:border-purple-600 rounded-3xl p-6 cursor-pointer transition-all hover:-translate-y-1 shadow-xl relative group">
                       <div className="absolute top-4 right-4 bg-purple-600 text-white font-extrabold text-[9px] uppercase px-2.5 py-1 rounded-full">40% OFF</div>
                       <div className="space-y-4">
-                        <div className="bg-purple-900/20 p-3.5 rounded-2xl text-purple-400 w-max group-hover:scale-110 transition-transform"><Icon className="w-7 h-7 text-yellow-400" /></div>
+                        <div className="bg-purple-900/20 p-3.5 rounded-2xl text-purple-400 w-max group-hover:scale-110 transition-transform">{key === 'roblox' ? <img src={robuxAsset.url} alt="Robux" className="w-7 h-7 object-contain" /> : <Icon className="w-7 h-7 text-yellow-400" />}</div>
                         <div><h3 className="text-xl font-extrabold text-white">{info.name}</h3><p className="text-xs text-gray-400 mt-1">Moeda: {info.currency}</p></div>
                         <div className="pt-2 flex items-center justify-between text-xs font-bold text-purple-400"><span>Ver pacotes</span><ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></div>
                       </div>
