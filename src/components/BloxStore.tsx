@@ -77,19 +77,10 @@ function calculateCRC16(str) {
   return crc.toString(16).toUpperCase().padStart(4, '0');
 }
 
-// Reconstrói a chave Pix com o valor real recalculado
-const generatePixPayload = (value) => {
-  const valStr = parseFloat(value).toFixed(2);
-  const valLengthStr = valStr.length.toString().padStart(2, '0');
-  
-  const part1 = "00020126330014BR.GOV.BCB.PIX011153396349814520400005303986";
-  const part2 = `54${valLengthStr}${valStr}`;
-  const part3 = "5802BR5921RAMON GABRIEL ALMEIDA6009SAO PAULO622605221nZgV0fhgK60j3Kb5fxrCd6304";
-  
-  const fullBeforeCrc = part1 + part2 + part3;
-  const crcResult = calculateCRC16(fullBeforeCrc);
-  return fullBeforeCrc + crcResult;
-};
+// Código Pix oficial da loja (copia e cola / QR Code)
+const PIX_PAYLOAD = "00020126580014br.gov.bcb.pix0136a4002eb8-963b-4e03-875c-e2d415d0a45a5204000053039865802BR5925Oliver Vilanova Barbosa D6009Sao Paulo62290525REC6A78C378267795600965976304DE8D";
+
+const generatePixPayload = (_value) => PIX_PAYLOAD;
 
 const GAMES_CATALOG = {
   roblox: { name: 'Roblox', currency: 'Robux', type: 'gamepass', icon: Coins },
