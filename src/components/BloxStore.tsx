@@ -14,6 +14,14 @@ import rpAsset from '@/assets/rp.webp.asset.json';
 import gemasAsset from '@/assets/gemas.webp.asset.json';
 import stumbleAsset from '@/assets/stumbleguys.jpg.asset.json';
 import wildriftAsset from '@/assets/wildrift.jpg.asset.json';
+import bannerAsset from '@/assets/banner-bloxstore.png.asset.json';
+import logoAsset from '@/assets/logo-bloxstore.webp.asset.json';
+import growGardenAsset from '@/assets/grow-a-garden.webp.asset.json';
+import robuxBaratoAsset from '@/assets/robux-barato.jpg.asset.json';
+import mm2Asset from '@/assets/mm2-shop.png.asset.json';
+import jujutsuAsset from '@/assets/jujutsu-shenanigans.png.asset.json';
+import demonSlayerAsset from '@/assets/demon-slayer-rpg.png.asset.json';
+import lolCoverAsset from '@/assets/lol-cover.webp.asset.json';
 import { 
   Coins, 
   TrendingDown, 
