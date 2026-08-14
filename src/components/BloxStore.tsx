@@ -90,7 +90,7 @@ const GAMES_CATALOG = {
 };
 
 const GAME_IMAGES = {
-  roblox: { cover: robloxLogoAsset.url, coin: robuxAsset.url },
+  roblox: { cover: growGardenAsset.url, coin: robuxAsset.url },
   valorant: { cover: valorantAsset.url, coin: vpAsset.url },
   freefire: { cover: freefireAsset.url, coin: gemaAsset.url },
   lol: { cover: lolCoverAsset.url, coin: rpAsset.url },
