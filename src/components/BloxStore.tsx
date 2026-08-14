@@ -637,7 +637,7 @@ export default function BloxStore() {
                 </div>
                 <div className="relative w-full h-[220px] md:h-[300px] rounded-3xl overflow-hidden border border-purple-900/50 bg-[#14121c]">
                   {SECOND_SLIDES.map((s, idx) => (
-                    <div key={s.key} className={`absolute inset-0 transition-opacity duration-700 ${gameSlide === idx ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none'}`}>
+                    <div key={s.title} className={`absolute inset-0 transition-opacity duration-700 ${gameSlide === idx ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none'}`}>
                       <img src={s.image} alt={s.title} loading="lazy" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0b0912] via-[#0b0912]/60 to-transparent"></div>
                       <div className="absolute bottom-0 left-0 right-0 p-5 md:p-8 flex items-end justify-between gap-4">
