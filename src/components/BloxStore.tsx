@@ -582,7 +582,7 @@ export default function BloxStore() {
                     </div>
                     <img src={robloxLogoAsset.url} alt="Jogos do Roblox" loading="lazy" className="w-28 h-28 md:w-32 md:h-32 object-cover rounded-2xl border border-purple-900/50 shadow-[0_8px_30px_rgba(124,58,237,0.25)]" />
                     <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
-                      Moedas com <span className="bg-gradient-to-r from-purple-400 to-indigo-300 bg-clip-text text-transparent">40% de Desconto</span>
+                      robux com <span className="bg-gradient-to-r from-purple-400 to-indigo-300 bg-clip-text text-transparent">40% de Desconto</span>
                     </h1>
                     <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">Evite taxas abusivas. Créditos com entrega blindada e segura.</p>
                   </div>
