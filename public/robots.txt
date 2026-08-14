@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://bloxstore-robuxbarato.lovable.app/sitemap.xml
