@@ -10,6 +10,10 @@ import lolAsset from '@/assets/lol.jpg.asset.json';
 import brawlAsset from '@/assets/brawlstars.jpg.asset.json';
 import gemaAsset from '@/assets/gema.png.asset.json';
 import vbucksAsset from '@/assets/vbucks.png.asset.json';
+import rpAsset from '@/assets/rp.webp.asset.json';
+import gemasAsset from '@/assets/gemas.webp.asset.json';
+import stumbleAsset from '@/assets/stumbleguys.jpg.asset.json';
+import wildriftAsset from '@/assets/wildrift.jpg.asset.json';
 import { 
   Coins, 
   TrendingDown, 
@@ -93,11 +97,17 @@ const GAME_IMAGES = {
   roblox: { cover: robloxLogoAsset.url, coin: robuxAsset.url },
   valorant: { cover: valorantAsset.url, coin: vpAsset.url },
   freefire: { cover: freefireAsset.url, coin: gemaAsset.url },
-  lol: { cover: lolAsset.url, coin: vbucksAsset.url },
-  wildrift: { cover: lolAsset.url, coin: vbucksAsset.url },
-  stumbleguys: { cover: gemaAsset.url, coin: gemaAsset.url },
+  lol: { cover: lolAsset.url, coin: rpAsset.url },
+  wildrift: { cover: wildriftAsset.url, coin: rpAsset.url },
+  stumbleguys: { cover: stumbleAsset.url, coin: gemasAsset.url },
   brawlstars: { cover: brawlAsset.url, coin: gemaAsset.url }
 };
+
+const SECOND_SLIDES = [
+  { key: 'lol', title: 'RP para League of Legends', subtitle: 'Skins e passes com desconto, entrega via Riot PIN.', image: lolAsset.url, coin: rpAsset.url, currency: 'RP' },
+  { key: 'wildrift', title: 'Wild Rift com RP', subtitle: 'Recarregue seu RP no Wild Rift em minutos.', image: wildriftAsset.url, coin: rpAsset.url, currency: 'RP' },
+  { key: 'stumbleguys', title: 'Gemas no Stumble Guys', subtitle: 'Skins e emotes com recarga direta por ID.', image: stumbleAsset.url, coin: gemasAsset.url, currency: 'Gemas' }
+];
 
 const gamePackages = {
   roblox: [
@@ -177,6 +187,7 @@ export default function BloxStore() {
   
   // Estado do Hero Slider
   const [heroSlide, setHeroSlide] = useState(0);
+  const [gameSlide, setGameSlide] = useState(0);
   
   // Estado do Chat
   const [isChatOpen, setIsChatOpen] = useState(false);
@@ -215,6 +226,7 @@ export default function BloxStore() {
     // Auto-play do Hero Slider
     const sliderInterval = setInterval(() => {
       setHeroSlide((prev) => (prev + 1) % 3);
+      setGameSlide((prev) => (prev + 1) % SECOND_SLIDES.length);
     }, 5000);
     return () => clearInterval(sliderInterval);
   }, []);
@@ -635,7 +647,7 @@ export default function BloxStore() {
                           <h3 className="text-xl md:text-3xl font-extrabold text-white">{s.title}</h3>
                           <p className="text-xs md:text-sm text-gray-300">{s.subtitle}</p>
                         </div>
-                        <button onClick={() => selectGame(s.key)} className="shrink-0 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 text-white font-bold py-3 px-5 rounded-xl text-sm">Comprar</button>
+                        <button onClick={() => { setSelectedGame(s.key); navigateToPage('packages'); }} className="shrink-0 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 text-white font-bold py-3 px-5 rounded-xl text-sm">Comprar</button>
                       </div>
                     </div>
                   ))}
