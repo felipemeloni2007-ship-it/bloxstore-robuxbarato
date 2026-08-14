@@ -10,6 +10,10 @@ import lolAsset from '@/assets/lol.jpg.asset.json';
 import brawlAsset from '@/assets/brawlstars.jpg.asset.json';
 import gemaAsset from '@/assets/gema.png.asset.json';
 import vbucksAsset from '@/assets/vbucks.png.asset.json';
+import rpAsset from '@/assets/rp.webp.asset.json';
+import gemasAsset from '@/assets/gemas.webp.asset.json';
+import stumbleAsset from '@/assets/stumbleguys.jpg.asset.json';
+import wildriftAsset from '@/assets/wildrift.jpg.asset.json';
 import { 
   Coins, 
   TrendingDown, 
@@ -93,11 +97,17 @@ const GAME_IMAGES = {
   roblox: { cover: robloxLogoAsset.url, coin: robuxAsset.url },
   valorant: { cover: valorantAsset.url, coin: vpAsset.url },
   freefire: { cover: freefireAsset.url, coin: gemaAsset.url },
-  lol: { cover: lolAsset.url, coin: vbucksAsset.url },
-  wildrift: { cover: lolAsset.url, coin: vbucksAsset.url },
-  stumbleguys: { cover: gemaAsset.url, coin: gemaAsset.url },
+  lol: { cover: lolAsset.url, coin: rpAsset.url },
+  wildrift: { cover: wildriftAsset.url, coin: rpAsset.url },
+  stumbleguys: { cover: stumbleAsset.url, coin: gemasAsset.url },
   brawlstars: { cover: brawlAsset.url, coin: gemaAsset.url }
 };
+
+const SECOND_SLIDES = [
+  { key: 'lol', title: 'RP para League of Legends', subtitle: 'Skins e passes com desconto, entrega via Riot PIN.', image: lolAsset.url, coin: rpAsset.url, currency: 'RP' },
+  { key: 'wildrift', title: 'Wild Rift com RP', subtitle: 'Recarregue seu RP no Wild Rift em minutos.', image: wildriftAsset.url, coin: rpAsset.url, currency: 'RP' },
+  { key: 'stumbleguys', title: 'Gemas no Stumble Guys', subtitle: 'Skins e emotes com recarga direta por ID.', image: stumbleAsset.url, coin: gemasAsset.url, currency: 'Gemas' }
+];
 
 const gamePackages = {
   roblox: [
@@ -177,6 +187,7 @@ export default function BloxStore() {
   
   // Estado do Hero Slider
   const [heroSlide, setHeroSlide] = useState(0);
+  const [gameSlide, setGameSlide] = useState(0);
   
   // Estado do Chat
   const [isChatOpen, setIsChatOpen] = useState(false);
@@ -215,6 +226,7 @@ export default function BloxStore() {
     // Auto-play do Hero Slider
     const sliderInterval = setInterval(() => {
       setHeroSlide((prev) => (prev + 1) % 3);
+      setGameSlide((prev) => (prev + 1) % SECOND_SLIDES.length);
     }, 5000);
     return () => clearInterval(sliderInterval);
   }, []);
@@ -613,6 +625,35 @@ export default function BloxStore() {
                   <button onClick={() => navigateToPage('games')} className="bg-[#14121c] border border-purple-900/50 text-gray-300 font-semibold py-4 px-8 rounded-xl">Ver 7 Jogos</button>
                 </div>
               </div>
+
+              {/* SEGUNDO SLIDER — DESTAQUE DE JOGOS */}
+              <div className="relative">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-lg md:text-xl font-extrabold text-white">Destaques dos Jogos</h2>
+                  <div className="flex gap-2">
+                    {SECOND_SLIDES.map((_, idx) => (
+                      <button key={idx} aria-label={`Ir para destaque ${idx + 1}`} onClick={() => setGameSlide(idx)} className={`h-2.5 rounded-full transition-all duration-300 ${gameSlide === idx ? 'bg-purple-500 w-6' : 'bg-gray-700 w-2.5'}`}></button>
+                    ))}
+                  </div>
+                </div>
+                <div className="relative w-full h-[220px] md:h-[300px] rounded-3xl overflow-hidden border border-purple-900/50 bg-[#14121c]">
+                  {SECOND_SLIDES.map((s, idx) => (
+                    <div key={s.key} className={`absolute inset-0 transition-opacity duration-700 ${gameSlide === idx ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none'}`}>
+                      <img src={s.image} alt={s.title} loading="lazy" className="w-full h-full object-cover" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0b0912] via-[#0b0912]/60 to-transparent"></div>
+                      <div className="absolute bottom-0 left-0 right-0 p-5 md:p-8 flex items-end justify-between gap-4">
+                        <div className="space-y-2">
+                          {s.coin && <img src={s.coin} alt={`Moeda ${s.currency}`} className="w-9 h-9 md:w-11 md:h-11 object-contain" />}
+                          <h3 className="text-xl md:text-3xl font-extrabold text-white">{s.title}</h3>
+                          <p className="text-xs md:text-sm text-gray-300">{s.subtitle}</p>
+                        </div>
+                        <button onClick={() => { setSelectedGame(s.key); navigateToPage('packages'); }} className="shrink-0 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 text-white font-bold py-3 px-5 rounded-xl text-sm">Comprar</button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
 
               {/* Vantagens */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8">
