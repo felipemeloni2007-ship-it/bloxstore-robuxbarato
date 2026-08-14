@@ -295,14 +295,14 @@ export default function BloxStore() {
   };
 
   const getPackagePrices = (amount, game) => {
-    let unitRate = 0.05;
-    if (game === 'roblox') unitRate = 0.06;
-    if (game === 'valorant') unitRate = 0.04;
-    if (game === 'freefire') unitRate = 0.035;
-    if (game === 'lol') unitRate = 0.045;
-    if (game === 'wildrift') unitRate = 0.04;
-    if (game === 'stumbleguys') unitRate = 0.025;
-    if (game === 'brawlstars') unitRate = 0.03;
+    let unitRate = 0.035;
+    if (game === 'roblox') unitRate = 0.033167; // 1000 Robux = R$ 19,90 com 40% OFF
+    if (game === 'valorant') unitRate = 0.03;
+    if (game === 'freefire') unitRate = 0.025;
+    if (game === 'lol') unitRate = 0.033;
+    if (game === 'wildrift') unitRate = 0.03;
+    if (game === 'stumbleguys') unitRate = 0.018;
+    if (game === 'brawlstars') unitRate = 0.022;
 
     const official = amount * unitRate;
     const discounted = official * 0.6; // 40% OFF
