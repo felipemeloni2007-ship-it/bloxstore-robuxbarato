@@ -577,40 +577,40 @@ export default function BloxStore() {
                 
                 <div className="relative w-full h-[340px] flex items-center justify-center overflow-hidden">
                   
-                  {/* SLIDE 1 */}
+                  {/* SLIDE 1 — GROW A GARDEN */}
                   <div className={`absolute transition-all duration-700 w-full flex flex-col items-center space-y-5 ${heroSlide === 0 ? 'opacity-100 translate-x-0 z-10' : 'opacity-0 -translate-x-10 pointer-events-none'}`}>
-                    <div className="inline-flex items-center gap-2 bg-purple-950/40 border border-purple-500/30 px-4 py-1.5 rounded-full text-xs text-purple-200 font-bold backdrop-blur-md">
-                      <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span> Pix Automático
+                    <div className="inline-flex items-center gap-2 bg-emerald-950/40 border border-emerald-500/30 px-4 py-1.5 rounded-full text-xs text-emerald-200 font-bold backdrop-blur-md">
+                      <Sparkles className="w-3 h-3 text-emerald-400 animate-pulse" /> DESTAQUE: GROW A GARDEN
                     </div>
-                    <img src={robloxLogoAsset.url} alt="Jogos do Roblox" loading="lazy" className="w-28 h-28 md:w-32 md:h-32 object-cover rounded-2xl border border-purple-900/50 shadow-[0_8px_30px_rgba(124,58,237,0.25)]" />
-                    <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
-                      robux com <span className="bg-gradient-to-r from-purple-400 to-indigo-300 bg-clip-text text-transparent">40% de Desconto</span>
+                    <img src={growGardenAsset.url} alt="Grow a Garden do Roblox com Robux barato" className="w-64 md:w-96 object-cover rounded-2xl border border-emerald-900/40 shadow-[0_8px_30px_rgba(16,185,129,0.25)]" />
+                    <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+                      Robux barato para <span className="bg-gradient-to-r from-green-400 to-emerald-300 bg-clip-text text-transparent">Grow a Garden</span>
                     </h1>
-                    <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">Evite taxas abusivas. Créditos com entrega blindada e segura.</p>
+                    <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">Pague menos e compre sementes, pets e upgrades hoje mesmo.</p>
                   </div>
 
-                  {/* SLIDE 2 */}
+                  {/* SLIDE 2 — ROBUX BARATO */}
                   <div className={`absolute transition-all duration-700 w-full flex flex-col items-center space-y-5 ${heroSlide === 1 ? 'opacity-100 translate-x-0 z-10' : 'opacity-0 translate-x-10 pointer-events-none'}`}>
                     <div className="inline-flex items-center gap-2 bg-yellow-950/40 border border-yellow-500/30 px-4 py-1.5 rounded-full text-xs text-yellow-200 font-bold backdrop-blur-md">
-                      <Sparkles className="w-3 h-3 text-yellow-400 animate-pulse" /> OFERTA ROBLOX
+                      <Sparkles className="w-3 h-3 text-yellow-400 animate-pulse" /> MELHOR PREÇO DO BRASIL
                     </div>
-                    <img src={robuxAsset.url} alt="Ícone de Robux dourado" loading="lazy" className="w-24 h-24 md:w-28 md:h-28 object-contain drop-shadow-[0_6px_24px_rgba(234,179,8,0.35)]" />
-                    <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
-                      Magnata do Blox: <span className="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">12.000 Robux</span>
+                    <img src={robuxBaratoAsset.url} alt="Robux barato com compra segura" className="w-64 md:w-96 object-cover rounded-2xl border border-yellow-900/30" />
+                    <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+                      1.000 Robux por <span className="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">R$ 19,90</span>
                     </h1>
-                    <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">O pacote mais cobiçado! Aumente seu saldo agora mesmo.</p>
+                    <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">Pague menos: robux barato, confiável e com entrega rápida.</p>
                   </div>
 
-                  {/* SLIDE 3 */}
+                  {/* SLIDE 3 — CONFIANÇA */}
                   <div className={`absolute transition-all duration-700 w-full flex flex-col items-center space-y-5 ${heroSlide === 2 ? 'opacity-100 translate-x-0 z-10' : 'opacity-0 translate-x-10 pointer-events-none'}`}>
-                    <div className="inline-flex items-center gap-2 bg-emerald-950/40 border border-emerald-500/30 px-4 py-1.5 rounded-full text-xs text-emerald-200 font-bold backdrop-blur-md">
-                      <Coins className="w-3 h-3 text-emerald-400 animate-pulse" /> ESTOQUE RENOVADO
+                    <div className="inline-flex items-center gap-2 bg-purple-950/40 border border-purple-500/30 px-4 py-1.5 rounded-full text-xs text-purple-200 font-bold backdrop-blur-md">
+                      <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span> PIX AUTOMÁTICO 24H
                     </div>
-                    <img src={nightsAsset.url} alt="Jogo 99 Nights in the Forest do Roblox" loading="lazy" className="w-40 md:w-52 object-cover rounded-2xl border border-emerald-900/40" />
-                    <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
-                      Pacotes de <span className="bg-gradient-to-r from-green-400 to-emerald-300 bg-clip-text text-transparent">1k a 5k RBX</span>
+                    <img src={robuxAsset.url} alt="Ícone de Robux dourado" className="w-24 h-24 md:w-28 md:h-28 object-contain drop-shadow-[0_6px_24px_rgba(234,179,8,0.35)]" />
+                    <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+                      Robux barato e <span className="bg-gradient-to-r from-purple-400 to-indigo-300 bg-clip-text text-transparent">100% confiável</span>
                     </h1>
-                    <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">Garanta seus Robux via Gamepass com 100% de segurança.</p>
+                    <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">Sem taxas abusivas. Entrega segura por gamepass em minutos.</p>
                   </div>
                   
                 </div>
