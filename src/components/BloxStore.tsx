@@ -96,14 +96,18 @@ const GAME_IMAGES = {
   roblox: { cover: robloxLogoAsset.url, coin: robuxAsset.url },
   valorant: { cover: valorantAsset.url, coin: vpAsset.url },
   freefire: { cover: freefireAsset.url, coin: gemaAsset.url },
-  lol: { cover: lolAsset.url, coin: rpAsset.url },
+  lol: { cover: lolCoverAsset.url, coin: rpAsset.url },
   wildrift: { cover: wildriftAsset.url, coin: rpAsset.url },
   stumbleguys: { cover: stumbleAsset.url, coin: gemasAsset.url },
   brawlstars: { cover: brawlAsset.url, coin: gemaAsset.url }
 };
 
 const SECOND_SLIDES = [
-  { key: 'lol', title: 'RP para League of Legends', subtitle: 'Skins e passes com desconto, entrega via Riot PIN.', image: lolAsset.url, coin: rpAsset.url, currency: 'RP' },
+  { key: 'roblox', title: 'Grow a Garden', subtitle: 'Robux barato para turbinar sua fazenda: sementes, pets e upgrades.', image: growGardenAsset.url, coin: robuxAsset.url, currency: 'Robux' },
+  { key: 'roblox', title: 'Murder Mystery 2', subtitle: 'Compre Robux e garanta as facas e caixas misteriosas do MM2.', image: mm2Asset.url, coin: robuxAsset.url, currency: 'Robux' },
+  { key: 'roblox', title: 'Jujutsu Shenanigans', subtitle: 'Robux entregue via gamepass para evoluir mais rápido.', image: jujutsuAsset.url, coin: robuxAsset.url, currency: 'Robux' },
+  { key: 'roblox', title: 'Demon Slayer RPG', subtitle: 'Passes e itens do seu RPG favorito com 40% OFF.', image: demonSlayerAsset.url, coin: robuxAsset.url, currency: 'Robux' },
+  { key: 'lol', title: 'RP para League of Legends', subtitle: 'Skins e passes com desconto, entrega via Riot PIN.', image: lolCoverAsset.url, coin: rpAsset.url, currency: 'RP' },
   { key: 'wildrift', title: 'Wild Rift com RP', subtitle: 'Recarregue seu RP no Wild Rift em minutos.', image: wildriftAsset.url, coin: rpAsset.url, currency: 'RP' },
   { key: 'stumbleguys', title: 'Gemas no Stumble Guys', subtitle: 'Skins e emotes com recarga direta por ID.', image: stumbleAsset.url, coin: gemasAsset.url, currency: 'Gemas' }
 ];
