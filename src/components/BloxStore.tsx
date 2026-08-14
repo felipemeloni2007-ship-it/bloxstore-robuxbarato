@@ -572,10 +572,10 @@ export default function BloxStore() {
             <div className="max-w-5xl mx-auto py-8 md:py-16 space-y-16 animate-fadeIn">
               
               {/* HERO SLIDER DINÂMICO */}
-              <div className="text-center space-y-6 relative min-h-[430px] flex flex-col justify-center items-center">
-                <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full blur-[100px] pointer-events-none transition-colors duration-1000 ${heroSlide === 0 ? 'bg-purple-600/10' : heroSlide === 1 ? 'bg-yellow-600/10' : 'bg-emerald-600/10'}`}></div>
+              <div className="text-center space-y-6 relative min-h-[560px] flex flex-col justify-center items-center">
+                <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full blur-[100px] pointer-events-none transition-colors duration-1000 ${heroSlide === 0 ? 'bg-emerald-600/10' : heroSlide === 1 ? 'bg-yellow-600/10' : 'bg-purple-600/10'}`}></div>
                 
-                <div className="relative w-full h-[340px] flex items-center justify-center overflow-hidden">
+                <div className="relative w-full h-[470px] flex items-center justify-center overflow-hidden">
                   
                   {/* SLIDE 1 — GROW A GARDEN */}
                   <div className={`absolute transition-all duration-700 w-full flex flex-col items-center space-y-5 ${heroSlide === 0 ? 'opacity-100 translate-x-0 z-10' : 'opacity-0 -translate-x-10 pointer-events-none'}`}>
