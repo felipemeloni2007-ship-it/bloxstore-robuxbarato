@@ -504,20 +504,19 @@ export default function BloxStore() {
         {/* Top Banner */}
         <div className="bg-gradient-to-r from-purple-700 via-indigo-700 to-purple-800 text-white text-center py-2 px-4 text-xs md:text-sm font-semibold flex items-center justify-center gap-2 relative z-50">
           <Sparkles className="w-4 h-4 animate-pulse text-yellow-300" />
-          <span>PROMOÇÃO EXCLUSIVA: Todos os pacotes com 40% OFF!</span>
+          <span>PAGUE MENOS: Robux barato e 100% confiável, com 40% OFF!</span>
+        </div>
+
+        {/* BANNER PRINCIPAL DO SITE */}
+        <div className="w-full">
+          <img src={bannerAsset.url} alt="Banner da BloxStore com personagens do Roblox" className="w-full h-auto object-cover" />
         </div>
 
         {/* HEADER / NAVBAR */}
         <div className="px-4 py-4 sticky top-0 z-40">
           <header className="max-w-6xl mx-auto backdrop-blur-lg bg-[#14121c]/85 border border-purple-900/30 rounded-3xl md:rounded-full px-6 py-4 flex items-center justify-between shadow-[0_8px_32px_rgba(124,58,237,0.15)]">
             <button type="button" onClick={() => navigateToPage('home')} className="flex items-center gap-2 focus:outline-none">
-              <div className="bg-gradient-to-tr from-purple-600 to-indigo-500 p-2.5 rounded-2xl shadow-[0_0_15px_rgba(124,58,237,0.3)]">
-                <Gamepad2 className="w-5 h-5 text-yellow-300" />
-              </div>
-              <div className="text-left">
-                <span className="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-purple-300 to-indigo-400 bg-clip-text text-transparent">BLOX<span className="text-purple-500">STORE</span></span>
-                <div className="text-[9px] text-purple-400 font-bold tracking-widest uppercase">Distribuidora</div>
-              </div>
+              <img src={logoAsset.url} alt="Logo BloxStore" className="h-11 md:h-12 w-auto object-contain drop-shadow-[0_0_12px_rgba(59,130,246,0.35)]" />
             </button>
 
             {/* Nav Links */}
