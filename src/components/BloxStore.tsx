@@ -614,6 +614,35 @@ export default function BloxStore() {
                 </div>
               </div>
 
+              {/* SEGUNDO SLIDER — DESTAQUE DE JOGOS */}
+              <div className="relative">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-lg md:text-xl font-extrabold text-white">Destaques dos Jogos</h2>
+                  <div className="flex gap-2">
+                    {SECOND_SLIDES.map((_, idx) => (
+                      <button key={idx} aria-label={`Ir para destaque ${idx + 1}`} onClick={() => setGameSlide(idx)} className={`h-2.5 rounded-full transition-all duration-300 ${gameSlide === idx ? 'bg-purple-500 w-6' : 'bg-gray-700 w-2.5'}`}></button>
+                    ))}
+                  </div>
+                </div>
+                <div className="relative w-full h-[220px] md:h-[300px] rounded-3xl overflow-hidden border border-purple-900/50 bg-[#14121c]">
+                  {SECOND_SLIDES.map((s, idx) => (
+                    <div key={s.key} className={`absolute inset-0 transition-opacity duration-700 ${gameSlide === idx ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none'}`}>
+                      <img src={s.image} alt={s.title} loading="lazy" className="w-full h-full object-cover" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0b0912] via-[#0b0912]/60 to-transparent"></div>
+                      <div className="absolute bottom-0 left-0 right-0 p-5 md:p-8 flex items-end justify-between gap-4">
+                        <div className="space-y-2">
+                          {s.coin && <img src={s.coin} alt={`Moeda ${s.currency}`} className="w-9 h-9 md:w-11 md:h-11 object-contain" />}
+                          <h3 className="text-xl md:text-3xl font-extrabold text-white">{s.title}</h3>
+                          <p className="text-xs md:text-sm text-gray-300">{s.subtitle}</p>
+                        </div>
+                        <button onClick={() => selectGame(s.key)} className="shrink-0 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 text-white font-bold py-3 px-5 rounded-xl text-sm">Comprar</button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+
               {/* Vantagens */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8">
                 <div className="bg-[#14121c] border border-purple-950 rounded-2xl p-6 text-center space-y-3"><ShieldCheck className="w-10 h-10 text-green-400 mx-auto" /><h3 className="font-bold text-white">Transação Legal</h3><p className="text-xs text-gray-400">Em conformidade com regras oficiais.</p></div>
