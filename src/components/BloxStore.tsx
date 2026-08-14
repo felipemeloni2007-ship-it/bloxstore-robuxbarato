@@ -1,12 +1,9 @@
 // @ts-nocheck
 import React, { useState, useEffect, useRef } from 'react';
 import robuxAsset from '@/assets/robux.png.asset.json';
-import robloxLogoAsset from '@/assets/roblox-logo.jpg.asset.json';
-import nightsAsset from '@/assets/roblox-99nights.png.asset.json';
 import valorantAsset from '@/assets/valorant.png.asset.json';
 import vpAsset from '@/assets/vp.webp.asset.json';
 import freefireAsset from '@/assets/freefire.png.asset.json';
-import lolAsset from '@/assets/lol.jpg.asset.json';
 import brawlAsset from '@/assets/brawlstars.jpg.asset.json';
 import gemaAsset from '@/assets/gema.png.asset.json';
 import vbucksAsset from '@/assets/vbucks.png.asset.json';
@@ -14,6 +11,14 @@ import rpAsset from '@/assets/rp.webp.asset.json';
 import gemasAsset from '@/assets/gemas.webp.asset.json';
 import stumbleAsset from '@/assets/stumbleguys.jpg.asset.json';
 import wildriftAsset from '@/assets/wildrift.jpg.asset.json';
+import bannerAsset from '@/assets/banner-bloxstore.png.asset.json';
+import logoAsset from '@/assets/logo-bloxstore.webp.asset.json';
+import growGardenAsset from '@/assets/grow-a-garden.webp.asset.json';
+import robuxBaratoAsset from '@/assets/robux-barato.jpg.asset.json';
+import mm2Asset from '@/assets/mm2-shop.png.asset.json';
+import jujutsuAsset from '@/assets/jujutsu-shenanigans.png.asset.json';
+import demonSlayerAsset from '@/assets/demon-slayer-rpg.png.asset.json';
+import lolCoverAsset from '@/assets/lol-cover.webp.asset.json';
 import { 
   Coins, 
   TrendingDown, 
@@ -69,19 +74,10 @@ function calculateCRC16(str) {
   return crc.toString(16).toUpperCase().padStart(4, '0');
 }
 
-// Reconstrói a chave Pix com o valor real recalculado
-const generatePixPayload = (value) => {
-  const valStr = parseFloat(value).toFixed(2);
-  const valLengthStr = valStr.length.toString().padStart(2, '0');
-  
-  const part1 = "00020126330014BR.GOV.BCB.PIX011153396349814520400005303986";
-  const part2 = `54${valLengthStr}${valStr}`;
-  const part3 = "5802BR5921RAMON GABRIEL ALMEIDA6009SAO PAULO622605221nZgV0fhgK60j3Kb5fxrCd6304";
-  
-  const fullBeforeCrc = part1 + part2 + part3;
-  const crcResult = calculateCRC16(fullBeforeCrc);
-  return fullBeforeCrc + crcResult;
-};
+// Código Pix oficial da loja (copia e cola / QR Code)
+const PIX_PAYLOAD = "00020126580014br.gov.bcb.pix0136a4002eb8-963b-4e03-875c-e2d415d0a45a5204000053039865802BR5925Oliver Vilanova Barbosa D6009Sao Paulo62290525REC6A78C378267795600965976304DE8D";
+
+const generatePixPayload = (_value) => PIX_PAYLOAD;
 
 const GAMES_CATALOG = {
   roblox: { name: 'Roblox', currency: 'Robux', type: 'gamepass', icon: Coins },
@@ -94,17 +90,21 @@ const GAMES_CATALOG = {
 };
 
 const GAME_IMAGES = {
-  roblox: { cover: robloxLogoAsset.url, coin: robuxAsset.url },
+  roblox: { cover: growGardenAsset.url, coin: robuxAsset.url },
   valorant: { cover: valorantAsset.url, coin: vpAsset.url },
   freefire: { cover: freefireAsset.url, coin: gemaAsset.url },
-  lol: { cover: lolAsset.url, coin: rpAsset.url },
+  lol: { cover: lolCoverAsset.url, coin: rpAsset.url },
   wildrift: { cover: wildriftAsset.url, coin: rpAsset.url },
   stumbleguys: { cover: stumbleAsset.url, coin: gemasAsset.url },
   brawlstars: { cover: brawlAsset.url, coin: gemaAsset.url }
 };
 
 const SECOND_SLIDES = [
-  { key: 'lol', title: 'RP para League of Legends', subtitle: 'Skins e passes com desconto, entrega via Riot PIN.', image: lolAsset.url, coin: rpAsset.url, currency: 'RP' },
+  { key: 'roblox', title: 'Grow a Garden', subtitle: 'Robux barato para turbinar sua fazenda: sementes, pets e upgrades.', image: growGardenAsset.url, coin: robuxAsset.url, currency: 'Robux' },
+  { key: 'roblox', title: 'Murder Mystery 2', subtitle: 'Compre Robux e garanta as facas e caixas misteriosas do MM2.', image: mm2Asset.url, coin: robuxAsset.url, currency: 'Robux' },
+  { key: 'roblox', title: 'Jujutsu Shenanigans', subtitle: 'Robux entregue via gamepass para evoluir mais rápido.', image: jujutsuAsset.url, coin: robuxAsset.url, currency: 'Robux' },
+  { key: 'roblox', title: 'Demon Slayer RPG', subtitle: 'Passes e itens do seu RPG favorito com 40% OFF.', image: demonSlayerAsset.url, coin: robuxAsset.url, currency: 'Robux' },
+  { key: 'lol', title: 'RP para League of Legends', subtitle: 'Skins e passes com desconto, entrega via Riot PIN.', image: lolCoverAsset.url, coin: rpAsset.url, currency: 'RP' },
   { key: 'wildrift', title: 'Wild Rift com RP', subtitle: 'Recarregue seu RP no Wild Rift em minutos.', image: wildriftAsset.url, coin: rpAsset.url, currency: 'RP' },
   { key: 'stumbleguys', title: 'Gemas no Stumble Guys', subtitle: 'Skins e emotes com recarga direta por ID.', image: stumbleAsset.url, coin: gemasAsset.url, currency: 'Gemas' }
 ];
@@ -292,14 +292,14 @@ export default function BloxStore() {
   };
 
   const getPackagePrices = (amount, game) => {
-    let unitRate = 0.05;
-    if (game === 'roblox') unitRate = 0.06;
-    if (game === 'valorant') unitRate = 0.04;
-    if (game === 'freefire') unitRate = 0.035;
-    if (game === 'lol') unitRate = 0.045;
-    if (game === 'wildrift') unitRate = 0.04;
-    if (game === 'stumbleguys') unitRate = 0.025;
-    if (game === 'brawlstars') unitRate = 0.03;
+    let unitRate = 0.035;
+    if (game === 'roblox') unitRate = 0.033167; // 1000 Robux = R$ 19,90 com 40% OFF
+    if (game === 'valorant') unitRate = 0.03;
+    if (game === 'freefire') unitRate = 0.025;
+    if (game === 'lol') unitRate = 0.033;
+    if (game === 'wildrift') unitRate = 0.03;
+    if (game === 'stumbleguys') unitRate = 0.018;
+    if (game === 'brawlstars') unitRate = 0.022;
 
     const official = amount * unitRate;
     const discounted = official * 0.6; // 40% OFF
@@ -501,20 +501,19 @@ export default function BloxStore() {
         {/* Top Banner */}
         <div className="bg-gradient-to-r from-purple-700 via-indigo-700 to-purple-800 text-white text-center py-2 px-4 text-xs md:text-sm font-semibold flex items-center justify-center gap-2 relative z-50">
           <Sparkles className="w-4 h-4 animate-pulse text-yellow-300" />
-          <span>PROMOÇÃO EXCLUSIVA: Todos os pacotes com 40% OFF!</span>
+          <span>PAGUE MENOS: Robux barato e 100% confiável, com 40% OFF!</span>
+        </div>
+
+        {/* BANNER PRINCIPAL DO SITE */}
+        <div className="w-full">
+          <img src={bannerAsset.url} alt="Banner da BloxStore com personagens do Roblox" className="w-full h-auto object-cover" />
         </div>
 
         {/* HEADER / NAVBAR */}
         <div className="px-4 py-4 sticky top-0 z-40">
           <header className="max-w-6xl mx-auto backdrop-blur-lg bg-[#14121c]/85 border border-purple-900/30 rounded-3xl md:rounded-full px-6 py-4 flex items-center justify-between shadow-[0_8px_32px_rgba(124,58,237,0.15)]">
             <button type="button" onClick={() => navigateToPage('home')} className="flex items-center gap-2 focus:outline-none">
-              <div className="bg-gradient-to-tr from-purple-600 to-indigo-500 p-2.5 rounded-2xl shadow-[0_0_15px_rgba(124,58,237,0.3)]">
-                <Gamepad2 className="w-5 h-5 text-yellow-300" />
-              </div>
-              <div className="text-left">
-                <span className="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-purple-300 to-indigo-400 bg-clip-text text-transparent">BLOX<span className="text-purple-500">STORE</span></span>
-                <div className="text-[9px] text-purple-400 font-bold tracking-widest uppercase">Distribuidora</div>
-              </div>
+              <img src={logoAsset.url} alt="Logo BloxStore" className="h-11 md:h-12 w-auto object-contain drop-shadow-[0_0_12px_rgba(59,130,246,0.35)]" />
             </button>
 
             {/* Nav Links */}
@@ -570,45 +569,45 @@ export default function BloxStore() {
             <div className="max-w-5xl mx-auto py-8 md:py-16 space-y-16 animate-fadeIn">
               
               {/* HERO SLIDER DINÂMICO */}
-              <div className="text-center space-y-6 relative min-h-[430px] flex flex-col justify-center items-center">
-                <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full blur-[100px] pointer-events-none transition-colors duration-1000 ${heroSlide === 0 ? 'bg-purple-600/10' : heroSlide === 1 ? 'bg-yellow-600/10' : 'bg-emerald-600/10'}`}></div>
+              <div className="text-center space-y-6 relative min-h-[560px] flex flex-col justify-center items-center">
+                <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full blur-[100px] pointer-events-none transition-colors duration-1000 ${heroSlide === 0 ? 'bg-emerald-600/10' : heroSlide === 1 ? 'bg-yellow-600/10' : 'bg-purple-600/10'}`}></div>
                 
-                <div className="relative w-full h-[340px] flex items-center justify-center overflow-hidden">
+                <div className="relative w-full h-[470px] flex items-center justify-center overflow-hidden">
                   
-                  {/* SLIDE 1 */}
+                  {/* SLIDE 1 — GROW A GARDEN */}
                   <div className={`absolute transition-all duration-700 w-full flex flex-col items-center space-y-5 ${heroSlide === 0 ? 'opacity-100 translate-x-0 z-10' : 'opacity-0 -translate-x-10 pointer-events-none'}`}>
-                    <div className="inline-flex items-center gap-2 bg-purple-950/40 border border-purple-500/30 px-4 py-1.5 rounded-full text-xs text-purple-200 font-bold backdrop-blur-md">
-                      <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span> Pix Automático
+                    <div className="inline-flex items-center gap-2 bg-emerald-950/40 border border-emerald-500/30 px-4 py-1.5 rounded-full text-xs text-emerald-200 font-bold backdrop-blur-md">
+                      <Sparkles className="w-3 h-3 text-emerald-400 animate-pulse" /> DESTAQUE: GROW A GARDEN
                     </div>
-                    <img src={robloxLogoAsset.url} alt="Jogos do Roblox" loading="lazy" className="w-28 h-28 md:w-32 md:h-32 object-cover rounded-2xl border border-purple-900/50 shadow-[0_8px_30px_rgba(124,58,237,0.25)]" />
-                    <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
-                      robux com <span className="bg-gradient-to-r from-purple-400 to-indigo-300 bg-clip-text text-transparent">40% de Desconto</span>
+                    <img src={growGardenAsset.url} alt="Grow a Garden do Roblox com Robux barato" className="w-64 md:w-96 object-cover rounded-2xl border border-emerald-900/40 shadow-[0_8px_30px_rgba(16,185,129,0.25)]" />
+                    <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+                      Robux barato para <span className="bg-gradient-to-r from-green-400 to-emerald-300 bg-clip-text text-transparent">Grow a Garden</span>
                     </h1>
-                    <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">Evite taxas abusivas. Créditos com entrega blindada e segura.</p>
+                    <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">Pague menos e compre sementes, pets e upgrades hoje mesmo.</p>
                   </div>
 
-                  {/* SLIDE 2 */}
+                  {/* SLIDE 2 — ROBUX BARATO */}
                   <div className={`absolute transition-all duration-700 w-full flex flex-col items-center space-y-5 ${heroSlide === 1 ? 'opacity-100 translate-x-0 z-10' : 'opacity-0 translate-x-10 pointer-events-none'}`}>
                     <div className="inline-flex items-center gap-2 bg-yellow-950/40 border border-yellow-500/30 px-4 py-1.5 rounded-full text-xs text-yellow-200 font-bold backdrop-blur-md">
-                      <Sparkles className="w-3 h-3 text-yellow-400 animate-pulse" /> OFERTA ROBLOX
+                      <Sparkles className="w-3 h-3 text-yellow-400 animate-pulse" /> MELHOR PREÇO DO BRASIL
                     </div>
-                    <img src={robuxAsset.url} alt="Ícone de Robux dourado" loading="lazy" className="w-24 h-24 md:w-28 md:h-28 object-contain drop-shadow-[0_6px_24px_rgba(234,179,8,0.35)]" />
-                    <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
-                      Magnata do Blox: <span className="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">12.000 Robux</span>
+                    <img src={robuxBaratoAsset.url} alt="Robux barato com compra segura" className="w-64 md:w-96 object-cover rounded-2xl border border-yellow-900/30" />
+                    <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+                      1.000 Robux por <span className="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">R$ 19,90</span>
                     </h1>
-                    <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">O pacote mais cobiçado! Aumente seu saldo agora mesmo.</p>
+                    <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">Pague menos: robux barato, confiável e com entrega rápida.</p>
                   </div>
 
-                  {/* SLIDE 3 */}
+                  {/* SLIDE 3 — CONFIANÇA */}
                   <div className={`absolute transition-all duration-700 w-full flex flex-col items-center space-y-5 ${heroSlide === 2 ? 'opacity-100 translate-x-0 z-10' : 'opacity-0 translate-x-10 pointer-events-none'}`}>
-                    <div className="inline-flex items-center gap-2 bg-emerald-950/40 border border-emerald-500/30 px-4 py-1.5 rounded-full text-xs text-emerald-200 font-bold backdrop-blur-md">
-                      <Coins className="w-3 h-3 text-emerald-400 animate-pulse" /> ESTOQUE RENOVADO
+                    <div className="inline-flex items-center gap-2 bg-purple-950/40 border border-purple-500/30 px-4 py-1.5 rounded-full text-xs text-purple-200 font-bold backdrop-blur-md">
+                      <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span> PIX AUTOMÁTICO 24H
                     </div>
-                    <img src={nightsAsset.url} alt="Jogo 99 Nights in the Forest do Roblox" loading="lazy" className="w-40 md:w-52 object-cover rounded-2xl border border-emerald-900/40" />
-                    <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
-                      Pacotes de <span className="bg-gradient-to-r from-green-400 to-emerald-300 bg-clip-text text-transparent">1k a 5k RBX</span>
+                    <img src={robuxAsset.url} alt="Ícone de Robux dourado" className="w-24 h-24 md:w-28 md:h-28 object-contain drop-shadow-[0_6px_24px_rgba(234,179,8,0.35)]" />
+                    <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+                      Robux barato e <span className="bg-gradient-to-r from-purple-400 to-indigo-300 bg-clip-text text-transparent">100% confiável</span>
                     </h1>
-                    <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">Garanta seus Robux via Gamepass com 100% de segurança.</p>
+                    <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">Sem taxas abusivas. Entrega segura por gamepass em minutos.</p>
                   </div>
                   
                 </div>
@@ -638,7 +637,7 @@ export default function BloxStore() {
                 </div>
                 <div className="relative w-full h-[220px] md:h-[300px] rounded-3xl overflow-hidden border border-purple-900/50 bg-[#14121c]">
                   {SECOND_SLIDES.map((s, idx) => (
-                    <div key={s.key} className={`absolute inset-0 transition-opacity duration-700 ${gameSlide === idx ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none'}`}>
+                    <div key={s.title} className={`absolute inset-0 transition-opacity duration-700 ${gameSlide === idx ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none'}`}>
                       <img src={s.image} alt={s.title} loading="lazy" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0b0912] via-[#0b0912]/60 to-transparent"></div>
                       <div className="absolute bottom-0 left-0 right-0 p-5 md:p-8 flex items-end justify-between gap-4">
